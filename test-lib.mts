@@ -1,0 +1,10 @@
+import { assemble, analyze, optimize, templates } from "./lib/prompt.ts";
+const weak = analyze("write something good about marketing");
+const strong = analyze(assemble(templates[0].parts));
+const fixed = analyze(optimize("write something good about marketing"));
+console.log({ weak: weak.total, strong: strong.total, fixed: fixed.total, dims: strong.dims.length, templates: templates.length });
+if (!(weak.total < 40)) throw new Error("weak should score low");
+if (!(strong.total >= 70)) throw new Error("template should score high");
+if (!(fixed.total > weak.total + 25)) throw new Error("optimizer must improve a lot");
+if (analyze("").total > 20) throw new Error("empty should score near zero");
+console.log("ALL TESTS PASS");
